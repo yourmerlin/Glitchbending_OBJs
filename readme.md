@@ -1,4 +1,4 @@
-# then i {<br/>}
+# then i < br />
 
 an interactive installation and data visualization about stress and burnout. my live heart rate destroys a 3D scan of my body apart in real time. the higher my pulse, the more i come undone ~ glitching, fracturing, breaking down like corrupted data. this is how burnout feels: constantly overwhelmed, barely holding together, betting i'll make it one more time.
 
@@ -27,11 +27,16 @@ At the end of each hour, that hour's average BPM decides which version of my bod
 
 Pulsoid streams the heart rate data and stores it, and I export it as a .csv file. That file is what the data visualization is built on, since it gives me accurate, long-term data. The C++ program replays the .csv and runs through the whole day in a few seconds. It splits the data into hour time slots, averages the BPM for each pass and each hour, and runs the glitch-bending pipeline based on those averages. At the end of every hour it saves the glitched body as a 3D model (.obj) plus a screenshot. It also writes spreadsheets of the hours, the passes and the BPM for every minute. A Python script then copies each hour's model and BPM into the website, where you can click into any hour to see the glitched model and its heart rate graph.
 
-## how i made it
+## how i made it / research
 
-- Researching how OBJ file formats work
-- Learning about computer graphics
+I did research on how OBJ files work, since they are one of the most readable 3D file formats. They are written in rows, and each row represents a position on a coordinate system. My first thought was writing it in Java through Processing because of its existing 3D and geometry libraries. But I felt like I lacked control and couldn't re-render in real time at a consistent, fast speed. I was editing the OBJ file every time, which wasn't actually controlling the specific vertices/faces, only the strings in the text file.
 
-I did research on how OBJ file formats work since they are the most readable 3d file formats. Because they are listed in rows, which is represented in positions on a coordinate system. My first though was writing it in java through processing because of existing 3D and geometry libraries. I felt like I lacked control and could not re-render in live time at a consistent fast speed. I was editing the OBJ file every time, which wasn't actually controling the specific vertices/faces, only the string in the text file
+This led to me teaching myself C++ and diving deeper into computer graphics and memory management. Re-rendering these large models takes a lot of computation, so being able to compile the program before it runs was helpful. It also gave me so, so much control over how I can distort the vertices and faces without compromising on computation. Using geometry and fragment shaders separates the layers needed to get this much visual detail. I had to learn a lot about matrices, linear algebra and geometry. Constructing these models is basically a lot of math being interpreted by the computer.
 
-This led to self-learning c++, dive deeper into computer graphics and memory management. Re-rendering these large models takes alot of computation
+Something crucial I learned was the cost of interpreted languages compared to compiled languages. Interpreted languages are more readable for the average person to program in, but the cost is that you lack actual control over memory management. Compared to them, writing code in a compiled language like C++ is much more abstract and harder to understand. Instead of being translated while it runs, it is compiled beforehand. This is why it runs so much faster: it does that work ahead of time.
+
+### why the effort?
+
+I had a vision of how it would look to accurately display how it feels to go through burnout. All my other attempts in Processing didn't fully visualize the destruction I wanted, or give me the control to get there. There was no real way to destroy this model, have it move beautifully, and update consistently in real time. Before, it took at least a minute to re-render the model. What was the point of using my live data if you couldn't see it change in real time? If my main goal was to have my real-time heartbeat control this model, even compromising by having the model update only every 5 seconds wasn't doing justice to my idea. You needed to see the breakdown in real time, to see how these effects are everylasting.
+
+
