@@ -1,3 +1,0 @@
-# Paste your Pulsoid access token on the line below (replace PASTE_TOKEN_HERE), then save.
-# Lines starting with # are ignored. Keep this file private - don't share or upload it.
-f917f112-ebe4-424e-9bc1-5f071c3dec8e
